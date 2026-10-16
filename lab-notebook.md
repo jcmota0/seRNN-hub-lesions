@@ -32,6 +32,11 @@ To do:
 Read Achterberg et al. (2023), the paper that introduced spatially embedded recurrent neural networks (seRNNs).
 Watch author's talks on youtube.
 
+### 13-16 October 2026: literature on brain damage and network robustness
+
+Read about how damage affects brain networks and trained artificial networks.
+Whether a wiring cost makes networks more or less robust to damage is an open question, with two competing predictions: the damage spreads out gently, or the hubs make the network fragile.
+
 ## 3. Decisions
 
 ## 4. Papers
