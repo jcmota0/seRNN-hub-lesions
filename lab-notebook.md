@@ -25,6 +25,19 @@ To do:
 - [x] Read papers
 - [x] Find topics that interest me
 
+### 19 October 2026
+
+Discussed:
+- The seRNN paper and some ideas for my topic. My first idea was to change the strength of the wiring cost during training, to mimic how connections differ between children and adults (the brain overgrows connections and then prunes them). It didn't seem strong enough, because something similar already happens in the original paper: the cost keeps pruning the network as it trains.
+
+Agreed:
+- Drop the timing idea?
+- Bring a short proposal for the new question next time
+
+To do:
+- [x] Look for a stronger question
+- [x] Write a proposal for it (done 21 Oct: hubs and lesions)
+
 ## 2. Work log
 
 ### 12 October 2026: first question and first replication
