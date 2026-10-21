@@ -50,6 +50,10 @@ Watch author's talks on youtube.
 Read about how damage affects brain networks and trained artificial networks.
 Whether a wiring cost makes networks more or less robust to damage is an open question, with two competing predictions: the damage spreads out gently, or the hubs make the network fragile.
 
+### 21 October 2026: proposal for the current question
+
+Wrote the proposal for the current project: do networks that learn many tasks under a wiring cost build connector hubs whose damage causes broad, patient-like deficits?
+
 ## 3. Decisions
 
 ## 4. Papers
