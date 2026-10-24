@@ -73,6 +73,19 @@ For my project: I use their wiring cost, but with many tasks, more units (256) a
 Note: the paper measures modules on all connections weighted by strength, not on the strongest 10% as the demo does.
 Note: their saved data and their notebook disagree on the seRNN cost strengths (see 19 November).
 
+### Yang et al. 2019: task representations in multitask networks
+
+*Nature Neuroscience.*
+
+What they did: one network trained on 20 cognitive tasks.
+
+What they found: how much each unit's activity varies within each task groups the units into clusters that match shared abilities, such as holding something in memory.
+Switching off a cluster impairs the tasks that use it.
+The units have no positions, so the clusters aren't located anywhere.
+
+For my project: I use their 20 tasks and their activity measure, but give units positions and choose lesions by location or wiring.
+Watch out: "fractional task variance" is a different measure from task variance.
+
 ## 5. Templates for new entries
 
 Copy one of these.
