@@ -86,6 +86,26 @@ The units have no positions, so the clusters aren't located anywhere.
 For my project: I use their 20 tasks and their activity measure, but give units positions and choose lesions by location or wiring.
 Watch out: "fractional task variance" is a different measure from task variance.
 
+### Liu et al. 2023: growing brains
+
+*OpenReview.*
+
+What they did: a 400-unit, 20-task network on a 2D grid with a distance-based wiring cost.
+
+What they found: clusters of units doing the same tasks ended up close together in space, unlike in networks without the distance cost.
+Only about 100 of the 400 units stayed important.
+
+For my project: a check for my own networks (clusters should end up close together), and a reason to count only active units.
+Watch out: they test whether units are close together, not whether they are wired together.
+
+### Mod-Cog (Khona, Chandra et al.)
+
+What it is: Yang's 20 tasks plus harder versions, 82 tasks in all, that need connections between units to solve.
+
+For my project: forces the networks to use connections between units, which the hub measures need.
+It's slower to train, so the fallback is the 20 tasks plus some of the harder versions.
+To check: the claim that the 20 basic tasks can be solved without connections between units needs a source.
+
 ## 5. Templates for new entries
 
 Copy one of these.
