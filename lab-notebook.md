@@ -38,6 +38,20 @@ To do:
 - [x] Look for a stronger question
 - [x] Write a proposal for it (done 21 Oct: hubs and lesions)
 
+### 26 October 2026
+
+Discussed:
+- My reading since the last meeting, especially Yang et al. (2019)
+
+Agreed:
+- Read Yang et al. properly, since the new question needs networks that learn many tasks
+- Get the official code running before planning anything bigger
+- Keep a lab notebook of every decision and setting
+
+To do:
+- [x] Run the official seRNN demo (27 Oct)
+- [x] Get Yang et al.'s code running on my Mac (2 Nov)
+
 ## 2. Work log
 
 ### 12 October 2026: first question and first replication
@@ -55,6 +69,16 @@ Whether a wiring cost makes networks more or less robust to damage is an open qu
 Wrote the proposal for the current project: do networks that learn many tasks under a wiring cost build connector hubs whose damage causes broad, patient-like deficits?
 
 ## 3. Decisions
+
+### Count only active units (26 October 2026)
+
+A wiring cost can switch many units off entirely.
+All measures use only active units, and lesions are drawn from active units, so that "how much was damaged" is fair across networks.
+
+### Communicability recomputed every step (26 October 2026)
+
+The seRNN cost depends on communicability, which the original code recomputes at every training step.
+If I recompute it less often to save time, I will record that as a change and check that it doesn't alter the results.
 
 ## 4. Papers
 
