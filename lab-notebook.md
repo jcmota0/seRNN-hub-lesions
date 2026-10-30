@@ -136,6 +136,34 @@ For my project: forces the networks to use connections between units, which the 
 It's slower to train, so the fallback is the 20 tasks plus some of the harder versions.
 To check: the claim that the 20 basic tasks can be solved without connections between units needs a source.
 
+### Warren et al. 2014
+
+To read.
+
+### Woolgar et al. 2018
+
+To read.
+
+### Béna & Goodman 2025
+
+*Nature Communications.*
+
+To read.
+First impression: networks with modules built in by hand don't automatically divide the work between the modules; that mainly happens when the task can be split and resources are tight.
+For my project: measure structural and functional modules separately.
+
+### Driscoll, Shenoy & Sussillo 2024
+
+*Nature Neuroscience.*
+
+To read.
+First impressions:
+
+- Networks trained on 15 tasks reuse the same building blocks across tasks that need the same computation, such as remembering a direction.
+- These building blocks match groups of units only when unit activity can't go negative, which supports using ReLU units.
+- Switching off one group impairs only the tasks that use that building block.
+- The units have no positions.
+
 ## 5. Templates for new entries
 
 Copy one of these.
