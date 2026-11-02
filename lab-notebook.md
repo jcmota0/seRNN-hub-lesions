@@ -52,6 +52,21 @@ To do:
 - [x] Run the official seRNN demo (27 Oct)
 - [x] Get Yang et al.'s code running on my Mac (2 Nov)
 
+### 2 November 2026
+
+Discussed:
+- My plan for the hubs and lesions project, and the first run of Yang et al.'s code on my Mac (about 2 hours per network, all 20 tasks learned)
+- Some details I had to fix after checking the plan against the code, like what switching off a unit actually means
+
+Agreed:
+- Make sure I really understand the seRNN before building on it
+- Decide the number of networks later, once I know how fast they train
+
+To do:
+- [x] Rebuild the seRNN parts myself to understand them
+- [x] Decide which tools to use (13 Nov)
+- [x] Check the demo across many networks (17 Nov)
+
 ## 2. Work log
 
 ### 12 October 2026: first question and first replication
@@ -73,6 +88,13 @@ Wrote the proposal for the current project: do networks that learn many tasks un
 Ran the official seRNN demo unchanged (100 units, one maze task, 10 epochs).
 It learned the task perfectly.
 But a single network is only one sample, and the demo is a how-to rather than the paper's full analysis.
+
+### 2 November 2026: the 20-task networks
+
+Got Yang et al.'s (2019) 20-task code running on my MacBook.
+One network trained in about 2 hours and learned all 20 tasks to at least 90% accuracy, within the range of the authors' own networks.
+Also downloaded their 40 trained networks, to test my analysis code against later.
+Checked my plan against the official code of both papers and corrected several details, such as how a lesion is defined.
 
 ## 3. Decisions
 
