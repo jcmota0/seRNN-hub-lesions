@@ -67,6 +67,20 @@ To do:
 - [x] Decide which tools to use (13 Nov)
 - [x] Check the demo across many networks (17 Nov)
 
+### 19 November 2026
+
+Discussed:
+- My check of the seRNN demo across many networks: long connections are clearly weaker, but some networks get stuck and whether modules show up depends on how you measure them
+- Building on the authors' code in TensorFlow instead of writing my own
+
+Agreed:
+- Redo the replication of the seRNN paper step by step so I can explain every part of it
+- Use the authors' CodeOcean capsule, and MATLAB through the uni, for their analysis
+- After that, add the seRNN wiring cost to Yang et al.'s 20-task networks
+
+To do:
+- [x] Reproduce the seRNN paper's results with the authors' capsule, step by step
+
 ## 2. Work log
 
 ### 12 October 2026: first question and first replication
@@ -118,6 +132,22 @@ Trained about 130 small networks with the demo code, with 5-10 random starting p
   The paper measures them on all connections weighted by strength, and with that method they do show up (see 12 October).
 
 Done with AI assistance (claude code).
+
+### 19 November 2026: replicating the seRNN paper
+
+Redid the replication step by step with less AI, so I can explain every part myself.
+
+Using the authors' CodeOcean capsule, I reproduced their main figures and recomputed their network measures on 20 of their networks: all matched.
+Then I trained 101 seRNN and 101 L1 networks with their unchanged code, each with a "twin" in their data (`replication/train_networks.py`).
+
+Three problems in their materials:
+
+- The seRNN cost strengths in their data file are mislabelled: only the notebook's range (0.000001 to 1) reproduces their networks and fits the paper.
+- Their code uses a paired t-test where the paper says two-sample; done correctly, the results are still highly significant.
+- Self-connections cost nothing under the seRNN cost.
+
+My networks reproduce the paper: seRNNs wire more locally (r = -0.32 vs -0.02), are more modular (0.36 vs 0.16) and more small-world (2.39 vs 1.91) than L1 networks.
+The replication is done.
 
 ## 3. Decisions
 
