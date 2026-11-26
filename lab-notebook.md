@@ -161,6 +161,14 @@ I used their 40 trained networks and their code (made to run on my Mac on 2 Nove
 
 Yang et al.'s results reproduce from their own networks and code.
 
+### 26 November 2026 (evening): the wiring cost in Yang et al.'s networks
+
+Added about 10 lines to Yang et al.'s `network.py`: an optional seRNN cost (the authors' `SE1_sWc`, unchanged, on an 8 x 8 x 4 grid) or an L1 control, both on the recurrent weights only.
+With both off, Yang et al.'s code runs as before; the seRNN cost matched the authors' own code exactly.
+A short test (2% of a full run) learned fine with either cost, and seRNN only slowed training by about 6%.
+
+Got City's HPC cluster (Hyperion) working: about 10 hours per network, but about 200 networks in a day.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
