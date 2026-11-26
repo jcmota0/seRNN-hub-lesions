@@ -149,6 +149,18 @@ Three problems in their materials:
 My networks reproduce the paper: seRNNs wire more locally (r = -0.32 vs -0.02), are more modular (0.36 vs 0.16) and more small-world (2.39 vs 1.91) than L1 networks.
 The replication is done.
 
+### 26 November 2026: Yang et al.'s networks, clusters and lesions
+
+Same approach as the seRNN paper: check their results come back from their own code and networks before changing anything.
+I used their 40 trained networks and their code (made to run on my Mac on 2 November); the only new change was renaming one scikit-learn setting (`'full'` to `'lloyd'`).
+
+- **Clusters:** median 14 per network (range 10-24), matching the paper's "about 15", with the same task groups as their Fig. 2c.
+- **Lesions:** cutting a cluster's outgoing connections (their `lesion_units`, which I'll use for hubs) hurts only a few related tasks, like their Fig. 2e.
+  One exception: cluster 1 of network 1 hurt six tasks from three families, so I need to compare how often broad deficits happen, not whether they happen at all.
+- **Task variances:** recomputed from network 1's weights, they matched the authors' saved ones exactly.
+
+Yang et al.'s results reproduce from their own networks and code.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
