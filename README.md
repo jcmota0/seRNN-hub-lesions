@@ -25,7 +25,9 @@ After training, units are switched off in one place, like a small stroke, and we
 ## Status
 
 The seRNN paper's main results have been reproduced.
-Next: adding the seRNN wiring cost to the 20-task networks.
+Yang et al.'s (2019) results have been reproduced with their own networks and code.
+The seRNN wiring cost has been added to the 20-task networks and tested on short runs.
+Next: training full-length networks.
 
 ## Replication of the seRNN paper
 
@@ -55,3 +57,21 @@ To run it:
 4. In MATLAB, with the Statistics and Machine Learning Toolbox, run `check_topology.m` and then `compare_twins.m` from the `replication` folder.
 
 `--strengths notebook` uses the seRNN cost strengths written in the authors' notebook (0.000001 to 1) rather than those stored in their data file (0.001 to 0.3); only the notebook's strengths reproduce their networks (see the lab notebook).
+
+## The 20-task networks
+
+The 20-task networks use Yang et al.'s (2019) own code, in my fork: https://github.com/jcmota0/multitask (branch `mac-tf2`).
+Compared with their original, the fork has three small commits, all visible on GitHub:
+
+1. A port to TensorFlow 2, so the code runs on current Macs.
+2. One renamed scikit-learn setting (`'full'` is now called `'lloyd'`).
+3. About 10 lines in `network.py` that add an optional wiring cost on the recurrent weights: the seRNN cost (`SE1_sWc` from `replication/authors_code.py`, unchanged), or L1 as a control.
+
+With both costs switched off, the code trains exactly as Yang et al.'s did.
+
+`multitask/train_network.py` trains one network with Yang et al.'s reference settings and a chosen wiring cost.
+To run it, clone the fork next to this repo at `~/research/multitask` and check out `mac-tf2`, then for example:
+
+```
+.venv/bin/python multitask/train_network.py --cost se --strength 1e-5 --seed 0
+```

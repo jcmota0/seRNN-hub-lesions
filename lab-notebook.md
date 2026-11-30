@@ -169,6 +169,12 @@ A short test (2% of a full run) learned fine with either cost, and seRNN only sl
 
 Got City's HPC cluster (Hyperion) working: about 10 hours per network, but about 200 networks in a day.
 
+### 30 November 2026: publishing the changed Yang et al. code
+
+Forked Yang et al.'s repository on GitHub (https://github.com/jcmota0/multitask, branch `mac-tf2`) and pushed my three changes: the Mac port, the `'lloyd'` rename and the wiring-cost lines.
+A fork shows exactly what I changed from their original, and their repository has no licence, so copying the code into mine would be less clear.
+Also checked that Yang et al. used no penalties at all: all 40 of their networks were trained on task errors only.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
