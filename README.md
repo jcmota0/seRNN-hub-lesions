@@ -2,6 +2,8 @@
 
 BSc Psychology with Neuroscience dissertation.
 
+Used an AI coding assistant (Claude Code) for help with the programming, scripts and setups.
+
 ## The question
 
 In stroke patients, where the damage is matters more than how big it is.
