@@ -81,6 +81,19 @@ Agreed:
 To do:
 - [x] Reproduce the seRNN paper's results with the authors' capsule, step by step
 
+### 7 December 2026
+
+Discussed:
+- My progress: the seRNN replication, Yang et al.'s results reproduced, and the 10 lines that add the seRNN wiring cost (and an L1 control) to Yang et al.'s code
+- How to make the most of City's HPC cluster (Hyperion): many networks trained at the same time, about 10 hours each on 4 cores
+
+Agreed:
+- Have networks trained on the cluster by Monday 14 December, so the data analysis can start
+
+To do:
+- [ ] Train seRNN, L1 and no-cost networks on the cluster
+- [ ] Start the data analysis
+
 ## 2. Work log
 
 ### 12 October 2026: first question and first replication
