@@ -188,6 +188,11 @@ Forked Yang et al.'s repository on GitHub (https://github.com/jcmota0/multitask,
 A fork shows exactly what I changed from their original, and their repository has no licence, so copying the code into mine would be less clear.
 Also checked that Yang et al. used no penalties at all: all 40 of their networks were trained on task errors only.
 
+### 8 December 2026: project summary assessment
+
+Started the PS3001 summary assessment, written like a pre-registration: title, research question and hypotheses, justification, design and methodology, and planned analyses, in about 500 words.
+Read the guidance and the marking rubric: the justification (30 marks) and the research question and hypotheses (20 marks) count the most.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
