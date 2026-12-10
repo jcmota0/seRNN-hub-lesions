@@ -193,6 +193,14 @@ Also checked that Yang et al. used no penalties at all: all 40 of their networks
 Started the PS3001 summary assessment, written like a pre-registration: title, research question and hypotheses, justification, design and methodology, and planned analyses, in about 500 words.
 Read the guidance and the marking rubric: the justification (30 marks) and the research question and hypotheses (20 marks) count the most.
 
+### 10 December 2026: first batch of networks on the cluster
+
+Submitted 30 full-length networks on Hyperion: 10 seRNN (strength 1e-5), 10 L1 (4e-7) and 10 with no wiring cost, seeds 0-9, 10 million trials each.
+All started straight away, and the first logs show each condition's wiring cost working.
+Only 10 per condition for now, since the strengths were only tested on short runs.
+
+Next: check that every network learned all 20 tasks, then compare sparsity, connection length and modularity between the three conditions.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
