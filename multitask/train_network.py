@@ -9,6 +9,9 @@ The only addition is a wiring cost on the recurrent weights (network.py):
               with the 256 units on an 8 x 8 x 4 grid
   --cost l1   L1 on the recurrent weights, as in Achterberg et al.'s control networks
   --cost none no wiring cost, as in Yang et al.
+The seRNN cost applies to the connections between units only, not to self-connections
+(see the comment in network.py for why).
+Training stops with an error, keeping the last good network, if the cost becomes NaN.
 
 Usage:
   python multitask/train_network.py --cost se --strength 1e-5 --seed 0 --trials 200000
