@@ -201,6 +201,15 @@ Only 10 per condition for now, since the strengths were only tested on short run
 
 Next: check that every network learned all 20 tasks, then compare sparsity, connection length and modularity between the three conditions.
 
+### 11 December 2026: fixing the seRNN crash
+
+All 10 seRNN networks from the first batch crashed (NaN) between 3.5 and 9.9 million trials.
+L1 and no-cost networks were fine.
+Cause: the seRNN cost doesn't charge self-connections, and they even lower the cost, so they kept growing (up to 17, against about 2 without a cost) until the network's activity blew up.
+The authors' published seRNNs show the same pattern (about two-thirds of all weight in self-connections), but their training was too short for it to crash.
+Fix: the seRNN cost now applies only to connections between units, and training stops and keeps the last good network if it ever goes NaN.
+Tested on one network for the full 10 million trials, then reran the 10 seRNNs on Hyperion.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
