@@ -210,6 +210,13 @@ The authors' published seRNNs show the same pattern (about two-thirds of all wei
 Fix: the seRNN cost now applies only to connections between units, and training stops and keeps the last good network if it ever goes NaN.
 Tested on one network for the full 10 million trials, then reran the 10 seRNNs on Hyperion.
 
+### 12 December 2026: first batch done, strength sweep
+
+All 30 networks finished and reach at least 90% on every task.
+The seRNNs have shorter connections than L1 and no-cost networks, but none of the three conditions is very modular yet (Q about 0.1).
+Started a sweep of stronger wiring costs (3, 10, 30 and 100 times the first strengths, seRNN and L1, 3 seeds each) to find where networks become modular while still learning all tasks.
+I'll choose the strength from performance and structure only, before looking at any lesion results.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
