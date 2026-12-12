@@ -217,6 +217,13 @@ The seRNNs have shorter connections than L1 and no-cost networks, but none of th
 Started a sweep of stronger wiring costs (3, 10, 30 and 100 times the first strengths, seRNN and L1, 3 seeds each) to find where networks become modular while still learning all tasks.
 I'll choose the strength from performance and structure only, before looking at any lesion results.
 
+Big one today!
+The sweep finished: all 24 networks learn every task, and a stronger seRNN cost gives shorter, sparser wiring, but modularity stays low (about 0.15-0.19 measured as in Hilger et al., 2017, against about 0.37 in human brains).
+So I checked how the seRNN paper got its modularity result, and it turns out their Q counts self-connections, which their cost leaves free.
+Without them, seRNNs are no more modular than L1 (0.12 vs 0.14), and measured the way Hilger et al. measured human brains, neither group gets anywhere near 0.3.
+Their distance and small-world results still hold, but this could be a real finding for my dissertation.
+Need to show Dr Allefeld on Monday!
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
