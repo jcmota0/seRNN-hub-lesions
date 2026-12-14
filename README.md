@@ -7,29 +7,29 @@ Used an AI coding assistant (Claude Code) for help with the programming, scripts
 ## The question
 
 In stroke patients, where the damage is matters more than how big it is.
-Damage to "connector hubs", regions linking many brain networks, impairs many cognitive abilities at once.
+Damage to central hub zones impairs many cognitive abilities at once.
 Damage of the same size elsewhere impairs far fewer.
 
-Why would a brain be built with such vulnerable hubs?
-One idea is that they appear naturally when a brain has to learn many tasks while keeping its wiring cheap.
+Why would a brain be built with such vulnerable hubs, and why do they gather in specific places?
+One idea is that they appear naturally when a brain has to learn many tasks while keeping its wiring cheap in 3D space.
 
 This project tests that idea in artificial neural networks.
 The networks have units placed in 3D space, pay a cost for long connections, and learn 20 cognitive tasks.
-After training, units are switched off in one place, like a small stroke, and we measure which tasks break.
+After training, we switch off either the strongest hubs or units in one 3D place, like a small stroke, and measure which tasks break.
 
 ## Approach
 
 1. Train spatially embedded recurrent neural networks (seRNNs, Achterberg et al. 2023) on the 20 cognitive tasks of Yang et al. (2019).
 2. Compare four versions: no wiring cost, a simple cost, a distance cost, and the full seRNN cost.
-3. Find the hubs in each trained network.
-4. Damage hubs and non-hubs of the same size, and compare how many kinds of task fail.
+3. Find the hubs and check where they sit in 3D space in each trained network.
+4. Damage hubs, random units, or equal-sized 3D regions (centre vs periphery), and compare how many kinds of task fail.
 
 ## Status
 
-The seRNN paper's main results have been reproduced.
+The seRNN paper's main results have been reproduced, and its modularity result checked without self-connections.
 Yang et al.'s (2019) results have been reproduced with their own networks and code.
-The seRNN wiring cost has been added to the 20-task networks and tested on short runs.
-Next: training full-length networks.
+Full-length pilot and strength-sweep networks have been trained on City's HPC cluster (Hyperion).
+Next: adding the distance-only control and running the main 400-network experiment.
 
 ## Replication of the seRNN paper
 
@@ -63,11 +63,12 @@ To run it:
 ## The 20-task networks
 
 The 20-task networks use Yang et al.'s (2019) own code, in my fork: https://github.com/jcmota0/multitask (branch `mac-tf2`).
-Compared with their original, the fork has three small commits, all visible on GitHub:
+Compared with their original, the fork has four small commits, all visible on GitHub:
 
 1. A port to TensorFlow 2, so the code runs on current Macs.
 2. One renamed scikit-learn setting (`'full'` is now called `'lloyd'`).
 3. About 10 lines in `network.py` that add an optional wiring cost on the recurrent weights: the seRNN cost (`SE1_sWc` from `replication/authors_code.py`, unchanged), or L1 as a control.
+4. Excluding self-connections from the wiring cost (leaving them active in the network), so they do not grow unchecked over 10 million trials.
 
 With both costs switched off, the code trains exactly as Yang et al.'s did.
 

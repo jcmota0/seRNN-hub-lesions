@@ -91,7 +91,7 @@ Agreed:
 - Have networks trained on the cluster by Monday 14 December, so the data analysis can start
 
 To do:
-- [ ] Train seRNN, L1 and no-cost networks on the cluster
+- [x] Train seRNN, L1 and no-cost networks on the cluster
 - [ ] Start the data analysis
 
 ## 2. Work log
@@ -224,6 +224,12 @@ Without them, seRNNs are no more modular than L1 (0.12 vs 0.14), and measured th
 Their distance and small-world results still hold, but this could be a real finding for my dissertation.
 Need to show Dr Allefeld on Monday!
 
+### 14 December 2026: finishing the project summary assessment
+
+Finished the PS3001 summary assessment (due 15 December).
+Since modularity without self-connections stayed low in both the seRNN paper's networks and the 24 sweep networks, module-based hub measures aren't well suited here.
+Set the pre-registered plan to 100 networks in each of the four wiring conditions (seRNN, distance-only, L1 and no cost), testing two 5% lesion comparisons in every network: strongest hubs vs scattered random units, and focal 3D lesions in the grid centre vs the corners.
+
 ## 3. Decisions
 
 ### Count only active units (26 October 2026)
@@ -246,6 +252,12 @@ New code: the seRNN wiring cost, hub measures and spatial lesions.
 
 To be fixed once I know how fast networks train on my two Macs and how much time is left.
 Measured 26 November: about 2 hours per network on my laptop, about 10 hours on 4 cores of City's HPC cluster, where many can run at once (see work log).
+
+### Lesion definitions fixed at 5% of active units (14 December 2026)
+
+Each network gets two within-network comparisons, silencing 5% of active units (with 2.5% and 10% as checks):
+1. Strongest connected units (hubs, excluding self-connections) vs scattered random units (10 repeats).
+2. Focal 3D stroke in the grid centre vs focal 3D strokes in the eight grid corners (averaged).
 
 
 ## 4. Papers
@@ -298,13 +310,25 @@ For my project: forces the networks to use connections between units, which the 
 It's slower to train, so the fallback is the 20 tasks plus some of the harder versions.
 To check: the claim that the 20 basic tasks can be solved without connections between units needs a source.
 
-### Warren et al. 2014
+### Warren et al. 2014: hub lesions in human patients
 
-To read.
+*PNAS.*
 
-### Woolgar et al. 2018
+What they did: compared patients with focal brain lesions hitting high-participation "target" hubs against patients with equal-sized lesions hitting high-degree regions across nine cognitive domains.
 
-To read.
+What they found: lesion location mattered far more than lesion size: target hub lesions impaired 6.89 of 9 domains on average, compared with 2.64 for control hub lesions.
+
+For my project: clinical motivation for why equal-sized focal lesions cause broad multi-domain deficits in hub zones and narrow deficits elsewhere, and for measuring deficit breadth across task families.
+
+### Woolgar et al. 2018: multiple-demand lesions and fluid intelligence
+
+*Nature Human Behaviour.*
+
+What they did: tested 80 patients with focal brain lesions on fluid intelligence, comparing lesion volume inside the domain-general multiple-demand network against lesion volume in the language network.
+
+What they found: damage to multiple-demand regions predicted fluid-intelligence loss, whereas damage to language regions did not.
+
+For my project: shows that broad cognitive collapse comes specifically from damaging shared multi-task regions rather than task-specific regions.
 
 ### Béna & Goodman 2025
 
